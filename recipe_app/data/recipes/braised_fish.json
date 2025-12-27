@@ -1,0 +1,81 @@
+{
+  "name": "红烧鱼",
+  "default_servings": 2,
+  "ingredients": [
+    {"name": "鱼", "amount_g": 500, "optional": false, "substitutes": ["草鱼", "鲤鱼", "鲫鱼"]},
+    {"name": "大葱", "amount_g": 30, "optional": false, "substitutes": []},
+    {"name": "生姜", "amount_g": 20, "optional": false, "substitutes": []},
+    {"name": "大蒜", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "生抽", "amount_g": 25, "optional": false, "substitutes": []},
+    {"name": "老抽", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "料酒", "amount_g": 20, "optional": false, "substitutes": []},
+    {"name": "糖", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "盐", "amount_g": 3, "optional": false, "substitutes": []},
+    {"name": "淀粉", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "食用油", "amount_g": 50, "optional": false, "substitutes": []}
+  ],
+  "steps": [
+    {
+      "title": "准备食材",
+      "text": "鱼处理干净，在鱼身两侧划几刀，大葱切段，生姜切片，大蒜拍碎",
+      "action": "cut",
+      "time_min": 10,
+      "heat_level": "none"
+    },
+    {
+      "title": "腌制",
+      "text": "在鱼身上抹上料酒和盐，腌制15分钟",
+      "action": "mix",
+      "time_min": 15,
+      "heat_level": "none"
+    },
+    {
+      "title": "煎鱼",
+      "text": "锅中倒油，油热后放入鱼，中火煎至两面金黄，盛起备用",
+      "action": "fry",
+      "time_min": 8,
+      "heat_level": "medium"
+    },
+    {
+      "title": "爆香",
+      "text": "锅中留底油，放入葱段、姜片、蒜瓣，小火爆香",
+      "action": "stir_fry",
+      "time_min": 2,
+      "heat_level": "low"
+    },
+    {
+      "title": "调味",
+      "text": "加入生抽、老抽、料酒、糖，倒入适量热水",
+      "action": "stir_fry",
+      "time_min": 1,
+      "heat_level": "low"
+    },
+    {
+      "title": "炖煮",
+      "text": "放入煎好的鱼，大火烧开后转小火，盖上锅盖炖煮15分钟",
+      "action": "braise",
+      "time_min": 15,
+      "heat_level": "low"
+    },
+    {
+      "title": "收汁",
+      "text": "打开锅盖，转大火收汁，用淀粉勾芡至汤汁浓稠",
+      "action": "stir_fry",
+      "time_min": 5,
+      "heat_level": "high"
+    },
+    {
+      "title": "完成装盘",
+      "text": "将鱼盛起装盘，淋上汤汁即可",
+      "action": "mix",
+      "time_min": 1,
+      "heat_level": "none"
+    }
+  ],
+  "tags": {
+    "cuisine": "家常菜",
+    "spicy_level": "不辣",
+    "difficulty": "中等"
+  }
+}
+

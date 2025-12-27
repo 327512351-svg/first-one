@@ -1,0 +1,17 @@
+{% extends "football/base.html" %}
+{% block title %}收藏{% endblock %}
+
+{% block content %}
+  <h1 class="h4">收藏</h1>
+  <div class="muted small mt-1">当前收藏存储在本地 Cookie 对应的匿名 ID 下（无登录）。</div>
+
+  <div class="list-group mt-3">
+    {% for t in teams %}
+      <a class="list-group-item list-group-item-action" href="{{ url_for('football.team_view', team_id=t.id) }}">{{ t.name }}</a>
+    {% else %}
+      <div class="list-group-item muted">暂无收藏</div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+

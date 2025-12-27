@@ -1,0 +1,23 @@
+{
+  "id": "stir_broccoli",
+  "name": "蒜蓉西兰花",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "西兰花", "amount_g": 350 },
+    { "name": "蒜", "amount_g": 18 },
+    { "name": "盐", "amount_g": 3 },
+    { "name": "生抽", "amount_g": 8, "optional": true },
+    { "name": "食用油", "amount_g": 18 }
+  ],
+  "steps": [
+    { "title": "掰花洗净", "text": "西兰花掰小朵，用盐水浸泡后冲洗干净。", "action": "wash", "time_min": 6, "heat_level": "none" },
+    { "title": "焯水", "text": "水开后下西兰花焯1分钟，捞出沥干（可过冷水更脆）。", "action": "boil", "time_min": 3, "heat_level": "high" },
+    { "title": "切蒜末", "text": "蒜切末备用。", "action": "cut", "time_min": 2, "heat_level": "none" },
+    { "title": "炒香蒜末", "text": "锅热下油，小火炒香蒜末，注意不要糊。", "action": "stir_fry", "time_min": 1, "heat_level": "low" },
+    { "title": "下西兰花", "text": "转中火下西兰花翻炒，加盐与可选生抽调味。", "action": "stir_fry", "time_min": 2, "heat_level": "medium" },
+    { "title": "出锅", "text": "翻匀后装盘即可。", "action": "plate", "time_min": 1, "heat_level": "none" }
+  ],
+  "tags": { "cuisine": "家常", "spicy_level": "none", "difficulty": "easy", "total_time_min": 15 }
+}
+
+

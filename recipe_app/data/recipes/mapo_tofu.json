@@ -1,0 +1,28 @@
+{
+  "id": "mapo_tofu",
+  "name": "麻婆豆腐",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "嫩豆腐", "amount_g": 400 },
+    { "name": "牛肉末", "amount_g": 120, "optional": true, "note": "也可用猪肉末" },
+    { "name": "豆瓣酱", "amount_g": 20 },
+    { "name": "豆豉", "amount_g": 6, "optional": true },
+    { "name": "蒜", "amount_g": 10, "optional": true },
+    { "name": "姜", "amount_g": 8, "optional": true },
+    { "name": "花椒粉", "amount_g": 2, "optional": true },
+    { "name": "辣椒粉", "amount_g": 4, "optional": true },
+    { "name": "淀粉", "amount_g": 10, "note": "勾芡" },
+    { "name": "葱", "amount_g": 10, "optional": true },
+    { "name": "盐", "amount_g": 2, "optional": true },
+    { "name": "食用油", "amount_g": 22 }
+  ],
+  "steps": [
+    { "title": "切豆腐", "text": "豆腐切2cm小块，蒜姜切末，葱切葱花。", "action": "cut", "time_min": 5, "heat_level": "none" },
+    { "title": "焯豆腐", "text": "水开后下豆腐块，加少许盐（可选）小火焯1分钟捞出。", "action": "boil", "time_min": 3, "heat_level": "medium" },
+    { "title": "炒香肉末", "text": "锅热下油，中火下肉末炒散炒香。", "action": "stir_fry", "time_min": 3, "heat_level": "medium" },
+    { "title": "下酱料", "text": "转小火下豆瓣酱、豆豉与蒜姜末炒出红油香味。", "action": "stir_fry", "time_min": 2, "heat_level": "low" },
+    { "title": "下豆腐烧入味", "text": "加适量热水没过豆腐一半，轻推豆腐，小火煮3分钟。", "action": "simmer", "time_min": 4, "heat_level": "low" },
+    { "title": "勾芡出锅", "text": "淀粉加水调匀分次倒入轻推收稠，撒辣椒粉与花椒粉，撒葱花出锅。", "action": "thicken", "time_min": 3, "heat_level": "low" }
+  ],
+  "tags": { "cuisine": "川菜", "spicy_level": "medium", "difficulty": "easy", "total_time_min": 20 }
+}

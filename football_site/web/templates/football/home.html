@@ -1,0 +1,79 @@
+{% extends "football/base.html" %}
+{% block title %}足球数据站{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between">
+    <div>
+      <h1 class="h4 mb-1">当前赛季数据查阅</h1>
+      <div class="muted small">赛季：{{ season }}</div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-2">
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-header">联赛入口</div>
+        <div class="list-group list-group-flush">
+          {% for l in leagues %}
+            <a class="list-group-item list-group-item-action" href="{{ url_for('football.league_view', code=l.code, season=season) }}">
+              {{ l.name }} <span class="muted">({{ l.code }})</span>
+            </a>
+          {% else %}
+            <div class="list-group-item muted">暂无联赛，请先导入数据</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-header">今天的比赛</div>
+        <div class="list-group list-group-flush">
+          {% for m in today_matches %}
+            <a class="list-group-item list-group-item-action" href="{{ url_for('football.match_view', match_id=m.id) }}">
+              <div class="d-flex justify-content-between">
+                <div>{{ m.home_team.name }} vs {{ m.away_team.name }}</div>
+                <div class="score">
+                  {% if m.status == 'finished' and m.home_score is not none %}
+                    {{ m.home_score }} - {{ m.away_score }}
+                  {% else %}
+                    -
+                  {% endif %}
+                </div>
+              </div>
+              <div class="muted small">
+                {{ m.kickoff_utc|dt_cn }}
+              </div>
+            </a>
+          {% else %}
+            <div class="list-group-item muted">今天暂无比赛或未导入赛程</div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="card mt-3">
+        <div class="card-header">数据源状态</div>
+        <div class="list-group list-group-flush">
+          {% for s in sources %}
+            <div class="list-group-item">
+              <div class="d-flex justify-content-between">
+                <div>{{ s.name }}</div>
+                <div class="muted small">
+                  {% if s.last_success_at %}更新：{{ s.last_success_at }}{% else %}未同步{% endif %}
+                </div>
+              </div>
+              {% if s.last_error %}
+                <div class="text-danger small mt-1">最近错误：{{ s.last_error }}</div>
+              {% endif %}
+              {% if s.last_warning %}
+                <div class="text-warning small mt-1">提示：{{ s.last_warning }}</div>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="list-group-item muted">暂无数据源记录</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+

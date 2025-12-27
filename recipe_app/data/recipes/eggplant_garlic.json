@@ -1,0 +1,56 @@
+{
+  "name": "蒜蓉茄子",
+  "default_servings": 2,
+  "ingredients": [
+    {"name": "茄子", "amount_g": 400, "optional": false, "substitutes": []},
+    {"name": "大蒜", "amount_g": 30, "optional": false, "substitutes": []},
+    {"name": "小葱", "amount_g": 20, "optional": false, "substitutes": ["大葱"]},
+    {"name": "生抽", "amount_g": 20, "optional": false, "substitutes": []},
+    {"name": "盐", "amount_g": 3, "optional": false, "substitutes": []},
+    {"name": "糖", "amount_g": 5, "optional": false, "substitutes": []},
+    {"name": "食用油", "amount_g": 30, "optional": false, "substitutes": []}
+  ],
+  "steps": [
+    {
+      "title": "准备食材",
+      "text": "茄子洗净切成长条，大蒜切末，小葱切葱花",
+      "action": "cut",
+      "time_min": 8,
+      "heat_level": "none"
+    },
+    {
+      "title": "蒸茄子",
+      "text": "将茄子条放入蒸锅，大火蒸10分钟至软烂",
+      "action": "steam",
+      "time_min": 10,
+      "heat_level": "high"
+    },
+    {
+      "title": "炒蒜蓉",
+      "text": "锅中倒油，小火将蒜末炒至金黄出香味",
+      "action": "stir_fry",
+      "time_min": 2,
+      "heat_level": "low"
+    },
+    {
+      "title": "调味",
+      "text": "加入生抽、盐、糖，炒匀成蒜蓉汁",
+      "action": "stir_fry",
+      "time_min": 1,
+      "heat_level": "low"
+    },
+    {
+      "title": "混合装盘",
+      "text": "将蒸好的茄子摆盘，淋上蒜蓉汁，撒上葱花即可",
+      "action": "mix",
+      "time_min": 2,
+      "heat_level": "none"
+    }
+  ],
+  "tags": {
+    "cuisine": "家常菜",
+    "spicy_level": "不辣",
+    "difficulty": "简单"
+  }
+}
+

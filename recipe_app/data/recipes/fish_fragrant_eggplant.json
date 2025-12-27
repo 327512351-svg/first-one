@@ -1,0 +1,75 @@
+{
+  "name": "鱼香茄子",
+  "default_servings": 2,
+  "ingredients": [
+    {"name": "茄子", "amount_g": 400, "optional": false, "substitutes": []},
+    {"name": "猪肉末", "amount_g": 80, "optional": false, "substitutes": ["牛肉末"]},
+    {"name": "豆瓣酱", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "大葱", "amount_g": 20, "optional": false, "substitutes": []},
+    {"name": "生姜", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "大蒜", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "生抽", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "醋", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "糖", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "盐", "amount_g": 2, "optional": false, "substitutes": []},
+    {"name": "淀粉", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "食用油", "amount_g": 200, "optional": false, "substitutes": []}
+  ],
+  "steps": [
+    {
+      "title": "准备食材",
+      "text": "茄子切成长条，大葱、生姜、大蒜切末",
+      "action": "cut",
+      "time_min": 8,
+      "heat_level": "none"
+    },
+    {
+      "title": "炸茄子",
+      "text": "锅中倒油，油热后下入茄子条，中火炸至表面微黄，捞出沥油",
+      "action": "fry",
+      "time_min": 5,
+      "heat_level": "medium"
+    },
+    {
+      "title": "炒肉末",
+      "text": "锅中留少量油，中火将猪肉末炒散至变色，盛起备用",
+      "action": "stir_fry",
+      "time_min": 3,
+      "heat_level": "medium"
+    },
+    {
+      "title": "炒豆瓣酱",
+      "text": "锅中留底油，小火放入豆瓣酱炒出红油，加入葱姜蒜末爆香",
+      "action": "stir_fry",
+      "time_min": 2,
+      "heat_level": "low"
+    },
+    {
+      "title": "调味炒制",
+      "text": "倒入炸好的茄子和肉末，加入生抽、醋、糖、盐，翻炒均匀",
+      "action": "stir_fry",
+      "time_min": 3,
+      "heat_level": "medium"
+    },
+    {
+      "title": "勾芡",
+      "text": "用淀粉加水调成水淀粉，倒入锅中勾芡，至汤汁浓稠",
+      "action": "mix",
+      "time_min": 2,
+      "heat_level": "low"
+    },
+    {
+      "title": "完成装盘",
+      "text": "翻炒均匀即可出锅装盘",
+      "action": "stir_fry",
+      "time_min": 1,
+      "heat_level": "none"
+    }
+  ],
+  "tags": {
+    "cuisine": "川菜",
+    "spicy_level": "中辣",
+    "difficulty": "中等"
+  }
+}
+

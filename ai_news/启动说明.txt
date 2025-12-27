@@ -1,0 +1,50 @@
+AI新闻应用启动说明
+==================
+
+当前检测到缺少以下依赖包：
+- BeautifulSoup4
+- APScheduler  
+- lxml
+
+安装步骤：
+----------
+
+1. 安装缺失的依赖包（请选择以下方式之一）：
+
+   方式A - 使用pip安装（推荐）：
+   pip3 install beautifulsoup4 apscheduler lxml
+   
+   或者安装所有依赖：
+   pip3 install -r requirements.txt
+
+   方式B - 如果遇到权限问题，使用用户安装：
+   pip3 install --user beautifulsoup4 apscheduler lxml
+
+   方式C - 使用虚拟环境（推荐用于开发）：
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+
+2. 启动应用：
+
+   python3 app.py
+
+3. 访问应用：
+
+   在浏览器中打开：http://localhost:5003
+
+注意事项：
+----------
+- 首次运行会自动创建数据库并加载示例数据
+- 应用会在端口5003上运行
+- 定时任务每小时自动更新一次新闻
+- 如果遇到端口占用，可以在config.py中修改端口号
+
+故障排除：
+----------
+如果启动失败，请检查：
+1. Python版本是否为3.7+
+2. 所有依赖包是否已正确安装
+3. 端口5003是否被占用
+4. 查看控制台错误信息
+

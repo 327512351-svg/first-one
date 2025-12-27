@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}订单详情 - 办公楼咖啡点单系统{% endblock %}
+
+{% block content %}
+<div class="order-detail-page">
+    <h1>订单详情 #{{ order.id }}</h1>
+    
+    <div class="order-info-card">
+        <h2>订单信息</h2>
+        <div class="info-row">
+            <span class="label">订单状态:</span>
+            <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">创建时间:</span>
+            <span>{{ order.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">更新时间:</span>
+            <span>{{ order.updated_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">配送地址:</span>
+            <span>{{ order.delivery_address }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">支付状态:</span>
+            <span>{{ order.payment_status }}</span>
+        </div>
+    </div>
+    
+    <div class="order-items-card">
+        <h2>订单商品</h2>
+        <table class="order-items-table">
+            <thead>
+                <tr>
+                    <th>商品名称</th>
+                    <th>单价</th>
+                    <th>数量</th>
+                    <th>小计</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>¥{{ "%.2f"|format(item.price) }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>¥{{ "%.2f"|format(item.subtotal) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3"><strong>总计</strong></td>
+                    <td><strong>¥{{ "%.2f"|format(order.total_amount) }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    
+    <div class="order-actions">
+        <a href="{{ url_for('customer.orders') }}" class="btn btn-secondary">返回订单列表</a>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,32 @@
+{
+  "id": "kungpao_chicken",
+  "name": "宫保鸡丁",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "鸡腿肉", "amount_g": 260, "note": "去骨" },
+    { "name": "花生米", "amount_g": 50, "optional": true },
+    { "name": "黄瓜", "amount_g": 120, "optional": true },
+    { "name": "干辣椒", "amount_g": 8, "optional": true },
+    { "name": "花椒", "amount_g": 2, "optional": true },
+    { "name": "葱", "amount_g": 20, "optional": true },
+    { "name": "蒜", "amount_g": 10, "optional": true },
+    { "name": "姜", "amount_g": 10, "optional": true },
+    { "name": "生抽", "amount_g": 14 },
+    { "name": "陈醋", "amount_g": 10 },
+    { "name": "白糖", "amount_g": 10 },
+    { "name": "淀粉", "amount_g": 8 },
+    { "name": "盐", "amount_g": 2 },
+    { "name": "食用油", "amount_g": 28 }
+  ],
+  "steps": [
+    { "title": "切丁备料", "text": "鸡腿肉切1.5cm丁；黄瓜切丁；葱切段，蒜姜切末。", "action": "cut", "time_min": 7, "heat_level": "none" },
+    { "title": "腌鸡丁", "text": "鸡丁加盐、少量生抽与淀粉抓匀，腌5分钟。", "action": "marinate", "time_min": 6, "heat_level": "none" },
+    { "title": "调碗汁", "text": "生抽、陈醋、白糖加少量清水与少许淀粉搅匀备用。", "action": "mix", "time_min": 2, "heat_level": "none" },
+    { "title": "爆香辣椒花椒", "text": "锅热下油，小火下花椒与干辣椒炒出香味。", "action": "stir_fry", "time_min": 1, "heat_level": "low" },
+    { "title": "炒鸡丁", "text": "转中火下鸡丁翻炒至变色熟透。", "action": "stir_fry", "time_min": 4, "heat_level": "medium" },
+    { "title": "入料收汁", "text": "下蒜姜末与葱段翻匀，倒入碗汁大火快速收浓，最后拌入花生与黄瓜丁。", "action": "simmer", "time_min": 2, "heat_level": "high" }
+  ],
+  "tags": { "cuisine": "川菜", "spicy_level": "medium", "difficulty": "medium", "total_time_min": 22 }
+}
+
+

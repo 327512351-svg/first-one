@@ -1,0 +1,32 @@
+{
+  "id": "yuxiang_pork",
+  "name": "鱼香肉丝",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "猪里脊", "amount_g": 220 },
+    { "name": "胡萝卜", "amount_g": 80, "optional": true },
+    { "name": "青椒", "amount_g": 120, "optional": true },
+    { "name": "木耳", "amount_g": 30, "optional": true, "note": "干木耳泡发后约100g" },
+    { "name": "蒜", "amount_g": 12, "optional": true },
+    { "name": "姜", "amount_g": 10, "optional": true },
+    { "name": "葱", "amount_g": 20, "optional": true },
+    { "name": "豆瓣酱", "amount_g": 18, "optional": true },
+    { "name": "生抽", "amount_g": 12 },
+    { "name": "陈醋", "amount_g": 18 },
+    { "name": "白糖", "amount_g": 12 },
+    { "name": "淀粉", "amount_g": 10 },
+    { "name": "盐", "amount_g": 2 },
+    { "name": "食用油", "amount_g": 26 }
+  ],
+  "steps": [
+    { "title": "切丝备菜", "text": "里脊、胡萝卜、青椒、木耳分别切丝；葱姜蒜切末。", "action": "cut", "time_min": 10, "heat_level": "none" },
+    { "title": "腌肉", "text": "肉丝加少量生抽与淀粉抓匀，静置5分钟。", "action": "marinate", "time_min": 6, "heat_level": "none" },
+    { "title": "调鱼香汁", "text": "陈醋+白糖+生抽+少量清水+少许淀粉搅匀，按口味可加盐。", "action": "mix", "time_min": 2, "heat_level": "none" },
+    { "title": "炒香底料", "text": "锅热下油，小火炒香豆瓣酱（可选），再下葱姜蒜末。", "action": "stir_fry", "time_min": 2, "heat_level": "low" },
+    { "title": "滑炒肉丝", "text": "转中火下肉丝翻炒至变色，加入配菜丝翻炒至断生。", "action": "stir_fry", "time_min": 4, "heat_level": "medium" },
+    { "title": "倒汁收味", "text": "倒入鱼香汁大火翻匀收浓，出锅。", "action": "simmer", "time_min": 2, "heat_level": "high" }
+  ],
+  "tags": { "cuisine": "川菜", "spicy_level": "medium", "difficulty": "medium", "total_time_min": 26 }
+}
+
+

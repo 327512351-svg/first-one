@@ -1,0 +1,17 @@
+{% extends "football/base.html" %}
+{% block title %}联赛{% endblock %}
+
+{% block content %}
+  <h1 class="h4">联赛</h1>
+  <div class="list-group">
+    {% for l in leagues %}
+      <a class="list-group-item list-group-item-action" href="{{ url_for('football.league_view', code=l.code, season=season) }}">
+        {{ l.name }} <span class="muted">({{ l.code }})</span>
+      </a>
+    {% else %}
+      <div class="list-group-item muted">暂无联赛，请先导入数据</div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+

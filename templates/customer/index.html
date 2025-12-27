@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}产品列表 - 办公楼咖啡点单系统{% endblock %}
+
+{% block content %}
+<div class="products-page">
+    <h1>产品列表</h1>
+    
+    <div class="category-filter">
+        <a href="{{ url_for('customer.index', category='all') }}" 
+           class="category-btn {% if current_category == 'all' %}active{% endif %}">全部</a>
+        <a href="{{ url_for('customer.index', category='coffee') }}" 
+           class="category-btn {% if current_category == 'coffee' %}active{% endif %}">咖啡</a>
+        <a href="{{ url_for('customer.index', category='tea') }}" 
+           class="category-btn {% if current_category == 'tea' %}active{% endif %}">茶类</a>
+        <a href="{{ url_for('customer.index', category='snack') }}" 
+           class="category-btn {% if current_category == 'snack' %}active{% endif %}">小食</a>
+    </div>
+
+    <div class="products-grid">
+        {% for product in products %}
+            <div class="product-card">
+                {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+                {% else %}
+                    <div class="product-image-placeholder">暂无图片</div>
+                {% endif %}
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description or '暂无描述' }}</p>
+                    <p class="product-price">¥{{ "%.2f"|format(product.price) }}</p>
+                    {% if session.user_id %}
+                        <form method="POST" action="{{ url_for('customer.add_to_cart') }}" class="add-to-cart-form">
+                            <input type="hidden" name="product_id" value="{{ product.id }}">
+                            <input type="number" name="quantity" value="1" min="1" class="quantity-input">
+                            <button type="submit" class="btn btn-primary">加入购物车</button>
+                        </form>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary">登录后购买</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <p class="no-products">暂无产品</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+

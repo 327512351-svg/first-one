@@ -1,0 +1,27 @@
+{
+  "id": "braised_eggplant",
+  "name": "红烧茄子",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "茄子", "amount_g": 400 },
+    { "name": "蒜", "amount_g": 14, "optional": true },
+    { "name": "葱", "amount_g": 10, "optional": true },
+    { "name": "生抽", "amount_g": 16 },
+    { "name": "老抽", "amount_g": 4, "optional": true },
+    { "name": "白糖", "amount_g": 8, "optional": true },
+    { "name": "淀粉", "amount_g": 8, "optional": true, "note": "可减少吸油" },
+    { "name": "盐", "amount_g": 2 },
+    { "name": "食用油", "amount_g": 28 }
+  ],
+  "steps": [
+    { "title": "切茄子", "text": "茄子切条或滚刀块，放盐水里浸泡3分钟后沥干。", "action": "cut", "time_min": 6, "heat_level": "none" },
+    { "title": "调酱汁", "text": "生抽+老抽+白糖+少量清水调匀备用。", "action": "mix", "time_min": 2, "heat_level": "none" },
+    { "title": "煎/炒茄子", "text": "锅热下油，中火下茄子翻炒至变软上色（可先薄裹淀粉减少吸油）。", "action": "stir_fry", "time_min": 6, "heat_level": "medium" },
+    { "title": "爆香葱蒜", "text": "推开茄子或另起锅，下葱蒜小火炒香。", "action": "stir_fry", "time_min": 1, "heat_level": "low" },
+    { "title": "倒汁焖烧", "text": "倒入酱汁，小火焖2-3分钟让茄子入味，按口味补盐。", "action": "simmer", "time_min": 3, "heat_level": "low" },
+    { "title": "收汁出锅", "text": "转中火略收汁，装盘。", "action": "plate", "time_min": 1, "heat_level": "medium" }
+  ],
+  "tags": { "cuisine": "家常", "spicy_level": "none", "difficulty": "easy", "total_time_min": 19 }
+}
+
+

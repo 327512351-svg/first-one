@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}订单管理 - 办公楼咖啡点单系统{% endblock %}
+
+{% block content %}
+<div class="admin-orders">
+    <h1>订单管理</h1>
+    
+    <div class="filter-bar">
+        <span>筛选状态:</span>
+        {% for status in statuses %}
+            <a href="{{ url_for('admin.orders', status=status) }}" 
+               class="filter-btn {% if current_status == status %}active{% endif %}">
+                {{ status }}
+            </a>
+        {% endfor %}
+    </div>
+    
+    {% if orders %}
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>订单ID</th>
+                    <th>用户</th>
+                    <th>企业</th>
+                    <th>金额</th>
+                    <th>状态</th>
+                    <th>支付状态</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.user.username }}</td>
+                        <td>{{ order.company.name }}</td>
+                        <td>¥{{ "%.2f"|format(order.total_amount) }}</td>
+                        <td><span class="status-badge status-{{ order.status }}">{{ order.status }}</span></td>
+                        <td>{{ order.payment_status }}</td>
+                        <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><a href="{{ url_for('admin.order_detail', order_id=order.id) }}" class="btn btn-sm">查看</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>暂无订单</p>
+    {% endif %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,48 @@
+{% extends "football/base.html" %}
+{% block title %}比赛{% endblock %}
+
+{% block content %}
+  <h1 class="h4">比赛</h1>
+  <div class="card mt-3">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <div>
+          <div class="h5 mb-1">{{ match.home_team.name }} vs {{ match.away_team.name }}</div>
+          <div class="muted small">
+            {{ match.kickoff_utc|dt_cn }}
+            · 状态：{{ match.status|match_status_cn }}
+          </div>
+        </div>
+        <div class="display-6 score">
+          {% if match.home_score is not none %}{{ match.home_score }} - {{ match.away_score }}{% else %}-{% endif %}
+        </div>
+      </div>
+      {% if match.venue or match.referee %}
+        <div class="mt-2 muted small">
+          {% if match.venue %}场地：{{ match.venue }}{% endif %}
+          {% if match.venue and match.referee %} · {% endif %}
+          {% if match.referee %}裁判：{{ match.referee }}{% endif %}
+        </div>
+      {% endif %}
+      <div class="mt-2 muted small">
+        来源：{% if match.source %}{{ match.source.name }}{% else %}-{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-header">纠错/反馈</div>
+    <div class="card-body">
+      <form method="post" action="{{ url_for('football.submit_correction') }}">
+        <input type="hidden" name="entity_kind" value="match" />
+        <input type="hidden" name="entity_id" value="{{ match.id }}" />
+        <input type="hidden" name="next" value="{{ request.path }}" />
+        <textarea class="form-control" name="message" rows="3" placeholder="例如：比赛时间不对、比分缺失、队名错误…"></textarea>
+        <button class="btn btn-sm btn-primary mt-2" type="submit">提交</button>
+      </form>
+      <div class="muted small mt-2">提交内容会进入待审核队列（MVP）。</div>
+    </div>
+  </div>
+{% endblock %}
+
+

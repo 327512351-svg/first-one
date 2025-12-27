@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}结果 - 离线菜谱{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <div class="row">
+      <h1>生成结果</h1>
+      <a class="link" href="{{ url_for('recipe_main.index') }}">返回重选</a>
+    </div>
+
+    <div class="muted">
+      份数：{{ servings }} · 咸淡：{{ saltiness }} · 辣度：{{ spicy }}
+    </div>
+
+    <div class="divider"></div>
+
+    {% if rendered_recipes|length == 0 %}
+      <div class="muted">你还没有选择菜品（或当前没有菜谱模板）。</div>
+    {% else %}
+      <div class="stack">
+        {% for r in rendered_recipes %}
+          <article class="recipe-card">
+            <div class="row">
+              <h2>{{ r.name }}</h2>
+              <a class="link small" href="{{ url_for('recipe_main.recipe_detail', recipe_id=r.id, servings=servings, saltiness=saltiness, spicy=spicy) }}">详情页</a>
+            </div>
+
+            <div class="muted small">
+              预计耗时：{{ r.total_time_min }} 分钟 ·
+              每份约 {{ "%.0f"|format(r.nutrition.per_serving.kcal) }} kcal ·
+              P/F/C：{{ "%.1f"|format(r.nutrition.per_serving.protein_g) }}/{{ "%.1f"|format(r.nutrition.per_serving.fat_g) }}/{{ "%.1f"|format(r.nutrition.per_serving.carbs_g) }} g
+            </div>
+
+            {% if r.nutrition.missing_ingredients|length > 0 %}
+              <div class="muted small">
+                未收录营养数据：{{ r.nutrition.missing_ingredients|join("、") }}
+              </div>
+            {% endif %}
+
+            {% if r.notes|length > 0 %}
+              <div class="notes">
+                {% for n in r.notes %}
+                  <div class="note">{{ n }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="subhead">用料（{{ r.servings }} 份）</div>
+            <ul class="ing-list">
+              {% for ing in r.ingredients %}
+                <li>
+                  <span class="ing-name">{{ ing.name }}</span>
+                  <span class="muted">{{ ing.amount_g }} g{% if ing.optional %}（可选）{% endif %}</span>
+                  {% if ing.note %}<span class="muted small"> · {{ ing.note }}</span>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+
+            <div class="subhead">步骤</div>
+            <ol class="step-list">
+              {% for s in r.steps %}
+                <li class="step">
+                  <img class="step-img" src="{{ url_for('static', filename=s.image_relpath) }}" alt="{{ s.action }}" loading="lazy" />
+                  <div class="step-body">
+                    <div class="step-title">{{ s.title }}</div>
+                    <div class="muted small">时间：{{ s.time_min }} 分钟 · 火候：{{ s.heat_level }}</div>
+                    <div class="step-text">{{ s.text }}</div>
+                  </div>
+                </li>
+              {% endfor %}
+            </ol>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}新闻详情 - AI新闻{% endblock %}
+
+{% block extra_head %}
+<style>
+.news-detail-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.news-detail {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.detail-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    color: #333;
+    line-height: 1.4;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #666;
+}
+
+.detail-meta span {
+    display: flex;
+    align-items: center;
+}
+
+.detail-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.detail-content {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 32px;
+    white-space: pre-wrap;
+}
+
+.detail-content p {
+    margin-bottom: 16px;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #ff2442;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #ff4d6a;
+}
+
+.btn-secondary {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #e0e0e0;
+}
+
+.btn-secondary:hover {
+    background: #e8e8e8;
+}
+
+.error {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-size: 16px;
+}
+
+.hot-badge {
+    display: inline-block;
+    background: rgba(255, 36, 66, 0.1);
+    color: #ff2442;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-left: 12px;
+}
+
+@media (max-width: 768px) {
+    .news-detail-container {
+        padding: 16px;
+    }
+    
+    .news-detail {
+        padding: 20px;
+    }
+    
+    .detail-title {
+        font-size: 22px;
+    }
+    
+    .detail-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="news-detail-container" id="newsDetail" data-news-id="{{ news_id }}">
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p>加载中...</p>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('newsDetail');
+    const newsId = parseInt(container.getAttribute('data-news-id'), 10);
+    loadNewsDetail(newsId);
+});
+
+async function loadNewsDetail(newsId) {
+    try {
+        const response = await fetch(`/api/news/${newsId}`);
+        if (!response.ok) {
+            throw new Error('加载失败');
+        }
+        const news = await response.json();
+        renderNewsDetail(news);
+    } catch (error) {
+        console.error('加载新闻详情失败:', error);
+        document.getElementById('newsDetail').innerHTML = 
+            '<div class="error">⚠️ 加载失败，请稍后重试</div>';
+    }
+}
+
+function renderNewsDetail(news) {
+    const container = document.getElementById('newsDetail');
+    const imageHtml = news.image_url ? 
+        `<img src="${news.image_url}" alt="${escapeHtml(news.title)}" class="detail-image" 
+              onerror="this.style.display='none'">` : '';
+    
+    const contentHtml = news.content ? 
+        `<div class="detail-content">${formatContent(news.content)}</div>` : 
+        `<div class="detail-content"><p>${escapeHtml(news.summary || '暂无详细内容')}</p></div>`;
+    
+    // 显示所有有效URL的"查看原文"按钮
+    const originalLinkHtml = (news.url && news.url.startsWith('http')) ? 
+        `<a href="${news.url}" target="_blank" class="btn-primary">查看原文</a>` : 
+        '';
+    
+    const hotBadgeHtml = news.is_hot ? '<span class="hot-badge">🔥 爆款</span>' : '';
+    
+    container.innerHTML = `
+        <article class="news-detail">
+            <h1 class="detail-title">
+                ${escapeHtml(news.title)}
+                ${hotBadgeHtml}
+            </h1>
+            <div class="detail-meta">
+                <span>📰 来源：${escapeHtml(news.source)}</span>
+                ${news.publish_time ? `<span>📅 发布时间：${formatDate(news.publish_time)}</span>` : ''}
+                <span>👁 浏览量：${news.views || 0}</span>
+                <span>❤️ 点赞：${news.likes || 0}</span>
+            </div>
+            ${imageHtml}
+            ${contentHtml}
+            <div class="detail-actions">
+                ${originalLinkHtml}
+                <button onclick="window.history.back()" class="btn-secondary">← 返回</button>
+            </div>
+        </article>
+    `;
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function formatContent(content) {
+    if (!content) return '';
+    // 将换行符转换为段落
+    const paragraphs = content.split('\n').filter(p => p.trim());
+    return paragraphs.map(p => `<p>${escapeHtml(p.trim())}</p>`).join('');
+}
+
+function formatDate(dateString) {
+    if (!dateString) return '未知';
+    try {
+        const date = new Date(dateString);
+        const now = new Date();
+        const diff = now - date;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        
+        if (days === 0) {
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            if (hours === 0) {
+                const minutes = Math.floor(diff / (1000 * 60));
+                return minutes <= 0 ? '刚刚' : `${minutes}分钟前`;
+            }
+            return `${hours}小时前`;
+        } else if (days < 7) {
+            return `${days}天前`;
+        } else {
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+    } catch (e) {
+        return dateString;
+    }
+}
+</script>
+{% endblock %}
+

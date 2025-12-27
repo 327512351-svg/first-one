@@ -1,0 +1,37 @@
+{% extends "football/base.html" %}
+{% block title %}关于 / 来源{% endblock %}
+
+{% block content %}
+  <h1 class="h4">关于 / 数据来源</h1>
+  <p class="muted small mb-3">
+    本站仅聚合公开可访问的数据源，页面会标注更新时间；如有冲突，请以联赛/俱乐部官方信息为准。
+  </p>
+
+  <div class="card">
+    <div class="card-header">数据源</div>
+    <div class="list-group list-group-flush">
+      {% for s in sources %}
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between">
+            <div><strong>{{ s.name }}</strong> <span class="muted">({{ s.kind }})</span></div>
+            <div class="muted small">{% if s.last_success_at %}更新：{{ s.last_success_at }}{% else %}未同步{% endif %}</div>
+          </div>
+          {% if s.base_url %}
+            <div class="small">主页：<a href="{{ s.base_url }}" target="_blank" rel="noreferrer">{{ s.base_url }}</a></div>
+          {% endif %}
+          {% if s.license_hint %}
+            <div class="small muted">许可/提示：{{ s.license_hint }}</div>
+          {% endif %}
+          {% if s.last_warning %}
+            <div class="small text-warning mt-1">提示：{{ s.last_warning }}</div>
+          {% endif %}
+          {% if s.last_error %}
+            <div class="small text-danger mt-1">最近错误：{{ s.last_error }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}
+
+

@@ -1,0 +1,29 @@
+{% extends "football/base.html" %}
+{% block title %}{{ player.name }}{% endblock %}
+
+{% block content %}
+  <h1 class="h4 mb-1">{{ player.name }}</h1>
+  <div class="muted small">
+    {% if player.position %}位置：{{ player.position }}{% endif %}
+    {% if player.position and player.nationality %} · {% endif %}
+    {% if player.nationality %}国籍：{{ player.nationality }}{% endif %}
+    {% if (player.position or player.nationality) and player.birth_date %} · {% endif %}
+    {% if player.birth_date %}生日：{{ player.birth_date }}{% endif %}
+  </div>
+
+  {% if player.current_team %}
+    <div class="mt-2">
+      当前球队：<a href="{{ url_for('football.team_view', team_id=player.current_team.id) }}">{{ player.current_team.name }}</a>
+    </div>
+  {% endif %}
+
+  {% if player.qid %}
+    <div class="mt-2 muted small">Wikidata：{{ player.qid }}</div>
+  {% endif %}
+
+  <div class="alert alert-secondary mt-3 small mb-0">
+    球员详细统计属于“有则展示”：当数据源未提供时，这里只显示基础资料。
+  </div>
+{% endblock %}
+
+

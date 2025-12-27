@@ -1,0 +1,93 @@
+{% extends "football/base.html" %}
+{% block title %}{{ team.name }}{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-start justify-content-between">
+    <div>
+      <h1 class="h4 mb-1">{{ team.name }}</h1>
+      <div class="muted small">
+        {% if team.country %}国家：{{ team.country }}{% endif %}
+        {% if team.country and team.founded_year %} · {% endif %}
+        {% if team.founded_year %}成立：{{ team.founded_year }}{% endif %}
+      </div>
+      {% if team.homepage %}
+        <div class="small"><a href="{{ team.homepage }}" target="_blank" rel="noreferrer">官网</a></div>
+      {% endif %}
+      {% if team.qid %}
+        <div class="small muted">Wikidata：{{ team.qid }}</div>
+      {% endif %}
+    </div>
+    <form method="post" action="{{ url_for('football.favorite_team_toggle', team_id=team.id) }}">
+      <input type="hidden" name="next" value="{{ request.path }}" />
+      <button class="btn btn-sm btn-outline-primary" type="submit">收藏/取消收藏</button>
+    </form>
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-header">赛程 / 赛果</div>
+    <div class="table-responsive">
+      <table class="table table-sm mb-0">
+        <thead>
+          <tr>
+            <th>时间</th><th>对手</th><th>比分</th><th>主客</th><th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in matches %}
+            {% set is_home = (m.home_team_id == team.id) %}
+            {% set opp = m.away_team if is_home else m.home_team %}
+            <tr>
+              <td class="muted">{{ m.kickoff_utc|dt_cn }}</td>
+              <td><a href="{{ url_for('football.team_view', team_id=opp.id) }}">{{ opp.name }}</a></td>
+              <td class="score">
+                <a href="{{ url_for('football.match_view', match_id=m.id) }}" class="text-decoration-none">
+                  {% if m.home_score is not none %}{{ m.home_score }} - {{ m.away_score }}{% else %}-{% endif %}
+                </a>
+              </td>
+              <td class="muted">{% if is_home %}主{% else %}客{% endif %}</td>
+              <td class="muted">{{ m.status|match_status_cn }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" class="muted">暂无比赛数据</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-header">球员</div>
+    <div class="list-group list-group-flush">
+      {% for p in players %}
+        <a class="list-group-item list-group-item-action" href="{{ url_for('football.player_view', player_id=p.id) }}">
+          <div class="d-flex justify-content-between">
+            <div>{{ p.name }}</div>
+            <div class="muted small">{% if p.position %}{{ p.position }}{% endif %}</div>
+          </div>
+          <div class="muted small">
+            {% if p.nationality %}{{ p.nationality }}{% endif %}
+            {% if p.nationality and p.birth_date %} · {% endif %}
+            {% if p.birth_date %}{{ p.birth_date }}{% endif %}
+          </div>
+        </a>
+      {% else %}
+        <div class="list-group-item muted">暂无球员数据（可执行 Wikidata 球员导入）</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-header">纠错/反馈</div>
+    <div class="card-body">
+      <form method="post" action="{{ url_for('football.submit_correction') }}">
+        <input type="hidden" name="entity_kind" value="team" />
+        <input type="hidden" name="entity_id" value="{{ team.id }}" />
+        <input type="hidden" name="next" value="{{ request.path }}" />
+        <textarea class="form-control" name="message" rows="3" placeholder="例如：球队官网/成立年份/名称有误…"></textarea>
+        <button class="btn btn-sm btn-primary mt-2" type="submit">提交</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+

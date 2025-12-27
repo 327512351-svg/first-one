@@ -1,0 +1,83 @@
+{% extends "football/base.html" %}
+{% block title %}{{ league.name }}{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-end justify-content-between">
+    <div>
+      <h1 class="h4 mb-1">{{ league.name }}</h1>
+      <div class="muted small">赛季：{{ season }}</div>
+    </div>
+  </div>
+
+  {% if not league_season %}
+    <div class="alert alert-warning mt-3">该赛季暂无数据，请先执行导入。</div>
+  {% endif %}
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-header">积分榜（按已结束比赛计算）</div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th>#</th><th>球队</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in standings %}
+                <tr>
+                  <td>{{ loop.index }}</td>
+                  <td><a href="{{ url_for('football.team_view', team_id=r.team.id) }}">{{ r.team.name }}</a></td>
+                  <td>{{ r.played }}</td>
+                  <td>{{ r.wins }}</td>
+                  <td>{{ r.draws }}</td>
+                  <td>{{ r.losses }}</td>
+                  <td>{{ r.gf }}</td>
+                  <td>{{ r.ga }}</td>
+                  <td>{{ r.gd }}</td>
+                  <td><strong>{{ r.pts }}</strong></td>
+                </tr>
+              {% else %}
+                <tr><td colspan="10" class="muted">暂无可计算的积分数据</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-header">赛程 / 赛果</div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th>时间</th><th>主队</th><th>比分</th><th>客队</th><th>状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in matches %}
+                <tr>
+                  <td class="muted">{{ m.kickoff_utc|dt_cn }}</td>
+                  <td><a href="{{ url_for('football.team_view', team_id=m.home_team.id) }}">{{ m.home_team.name }}</a></td>
+                  <td class="score">
+                    <a href="{{ url_for('football.match_view', match_id=m.id) }}" class="text-decoration-none">
+                      {% if m.home_score is not none %}{{ m.home_score }} - {{ m.away_score }}{% else %}-{% endif %}
+                    </a>
+                  </td>
+                  <td><a href="{{ url_for('football.team_view', team_id=m.away_team.id) }}">{{ m.away_team.name }}</a></td>
+                  <td class="muted">{{ m.status|match_status_cn }}</td>
+                </tr>
+              {% else %}
+                <tr><td colspan="5" class="muted">暂无赛程数据</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+

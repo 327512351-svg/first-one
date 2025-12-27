@@ -1,0 +1,27 @@
+{
+  "id": "braised_ribs",
+  "name": "红烧排骨",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "猪肋排", "amount_g": 500 },
+    { "name": "姜", "amount_g": 15, "optional": true },
+    { "name": "葱", "amount_g": 20, "optional": true },
+    { "name": "料酒", "amount_g": 20, "optional": true },
+    { "name": "生抽", "amount_g": 18 },
+    { "name": "老抽", "amount_g": 6, "optional": true },
+    { "name": "冰糖", "amount_g": 18, "optional": true },
+    { "name": "盐", "amount_g": 2, "optional": true },
+    { "name": "食用油", "amount_g": 18 }
+  ],
+  "steps": [
+    { "title": "焯水去腥", "text": "排骨冷水下锅，加姜片与料酒，水开撇沫后捞出冲洗。", "action": "boil", "time_min": 8, "heat_level": "high" },
+    { "title": "炒糖色（可选）", "text": "锅中少油，小火下冰糖炒至琥珀色起小泡。", "action": "caramelize", "time_min": 3, "heat_level": "low" },
+    { "title": "煸炒排骨", "text": "下排骨翻炒上色，加入葱姜炒香。", "action": "stir_fry", "time_min": 4, "heat_level": "medium" },
+    { "title": "调味加水", "text": "加生抽、老抽翻匀，倒入热水没过排骨。", "action": "mix", "time_min": 2, "heat_level": "medium" },
+    { "title": "小火慢炖", "text": "小火加盖炖35分钟，期间注意不要糊底。", "action": "simmer", "time_min": 35, "heat_level": "low" },
+    { "title": "大火收汁", "text": "开盖转大火收汁至浓亮，尝味按需补少许盐后出锅。", "action": "simmer", "time_min": 6, "heat_level": "high" }
+  ],
+  "tags": { "cuisine": "家常", "spicy_level": "none", "difficulty": "medium", "total_time_min": 58 }
+}
+
+

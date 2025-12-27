@@ -1,0 +1,26 @@
+{
+  "id": "greenpepper_pork",
+  "name": "青椒肉丝",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "猪里脊", "amount_g": 200 },
+    { "name": "青椒", "amount_g": 200 },
+    { "name": "蒜", "amount_g": 10, "optional": true },
+    { "name": "生抽", "amount_g": 12 },
+    { "name": "料酒", "amount_g": 10, "optional": true },
+    { "name": "淀粉", "amount_g": 6, "note": "腌肉用" },
+    { "name": "盐", "amount_g": 3 },
+    { "name": "食用油", "amount_g": 22 }
+  ],
+  "steps": [
+    { "title": "切丝", "text": "里脊切细丝；青椒去籽切丝；蒜切末。", "action": "cut", "time_min": 6, "heat_level": "none" },
+    { "title": "腌肉", "text": "肉丝加生抽一半、料酒、淀粉抓匀，静置5分钟。", "action": "marinate", "time_min": 6, "heat_level": "none" },
+    { "title": "滑炒肉丝", "text": "锅热下油，中火下肉丝快速滑散，变色后盛出。", "action": "stir_fry", "time_min": 2, "heat_level": "medium" },
+    { "title": "炒香蒜末", "text": "留底油，下蒜末小火炒香。", "action": "stir_fry", "time_min": 1, "heat_level": "low" },
+    { "title": "炒青椒", "text": "转中火下青椒丝翻炒至断生，加盐与剩余生抽调味。", "action": "stir_fry", "time_min": 3, "heat_level": "medium" },
+    { "title": "回锅合炒", "text": "倒回肉丝大火快速翻匀，尝味后出锅。", "action": "stir_fry", "time_min": 1, "heat_level": "high" }
+  ],
+  "tags": { "cuisine": "家常", "spicy_level": "low", "difficulty": "easy", "total_time_min": 19 }
+}
+
+

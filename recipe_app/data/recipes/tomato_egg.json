@@ -1,0 +1,22 @@
+{
+  "id": "tomato_egg",
+  "name": "番茄炒蛋",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "鸡蛋", "amount_g": 150, "note": "约3个" },
+    { "name": "番茄", "amount_g": 300, "note": "约2个" },
+    { "name": "葱", "amount_g": 10, "optional": true },
+    { "name": "盐", "amount_g": 3 },
+    { "name": "白糖", "amount_g": 5, "optional": true, "note": "提鲜" },
+    { "name": "食用油", "amount_g": 20 }
+  ],
+  "steps": [
+    { "title": "洗切番茄", "text": "番茄洗净切块，葱切葱花。", "action": "cut", "time_min": 3, "heat_level": "none" },
+    { "title": "打蛋调味", "text": "鸡蛋打散，加入少许盐拌匀。", "action": "mix", "time_min": 2, "heat_level": "none" },
+    { "title": "炒熟鸡蛋", "text": "锅热下油，中火倒入蛋液快速划散，炒至凝固盛出。", "action": "stir_fry", "time_min": 2, "heat_level": "medium" },
+    { "title": "炒番茄出汁", "text": "补少许油，下番茄中火翻炒，炒软后可压一压让其出汁。", "action": "stir_fry", "time_min": 4, "heat_level": "medium" },
+    { "title": "合炒收味", "text": "倒回鸡蛋，加入盐与可选白糖翻匀，略收汁即可。", "action": "simmer", "time_min": 2, "heat_level": "low" },
+    { "title": "出锅点葱", "text": "关火撒葱花，装盘。", "action": "plate", "time_min": 1, "heat_level": "none" }
+  ],
+  "tags": { "cuisine": "家常", "spicy_level": "none", "difficulty": "easy", "total_time_min": 14 }
+}

@@ -1,0 +1,67 @@
+{% extends "football/base.html" %}
+{% block title %}导入状态{% endblock %}
+
+{% block content %}
+  <h1 class="h4">导入状态</h1>
+  <div class="muted small mb-3">最近 50 次导入运行记录（无登录保护，生产环境建议加权限）。</div>
+
+  <div class="card mb-3">
+    <div class="card-header">数据源摘要</div>
+    <div class="list-group list-group-flush">
+      {% for s in sources %}
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between">
+            <div>{{ s.name }}</div>
+            <div class="muted small">
+              {% if s.last_success_at %}更新：{{ s.last_success_at }}{% else %}未同步{% endif %}
+            </div>
+          </div>
+          {% if s.last_error %}
+            <div class="small text-danger mt-1">错误：{{ s.last_error }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">运行记录</div>
+    <div class="table-responsive">
+      <table class="table table-sm mb-0">
+        <thead>
+          <tr>
+            <th>时间</th><th>来源</th><th>结果</th><th>耗时</th><th>指标</th><th>错误</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in runs %}
+            <tr>
+              <td class="muted">{{ r.started_at }}</td>
+              <td>{{ r.source.name if r.source else r.source_id }}</td>
+              <td>
+                {% if r.ok %}
+                  <span class="badge text-bg-success">成功</span>
+                {% else %}
+                  <span class="badge text-bg-danger">失败</span>
+                {% endif %}
+              </td>
+              <td class="muted">
+                {% if r.ended_at %}
+                  {{ (r.ended_at - r.started_at).total_seconds() }}s
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td class="muted small">{{ r.metrics_json or "-" }}</td>
+              <td class="text-danger small">{{ r.error or "-" }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" class="muted">暂无运行记录</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
+
+

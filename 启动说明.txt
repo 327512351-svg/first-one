@@ -1,0 +1,61 @@
+办公楼咖啡点单系统 - 启动说明
+====================================
+
+由于系统权限限制，需要手动安装依赖后才能启动应用。
+
+步骤1：安装依赖
+----------------
+在终端中运行以下命令之一：
+
+选项A（推荐）：
+  pip3 install -r requirements.txt
+
+选项B（如果遇到权限问题）：
+  pip3 install --user -r requirements.txt
+
+选项C（使用虚拟环境，推荐）：
+  python3 -m venv venv
+  source venv/bin/activate
+  pip install -r requirements.txt
+
+
+步骤2：启动应用
+----------------
+安装完成后，运行：
+
+  python3 app.py
+
+或者使用启动脚本：
+
+  chmod +x start.sh
+  ./start.sh
+
+
+步骤3：访问应用
+----------------
+打开浏览器访问：http://localhost:5000
+
+管理员账户：
+  用户名: admin
+  密码: admin123
+
+
+如果遇到问题
+-------------
+1. 确保Python 3已安装：python3 --version
+2. 确保pip可用：pip3 --version
+3. 检查依赖是否安装：python3 -c "import flask"
+4. 查看错误信息并参考README.md中的说明
+
+
+常见问题
+--------
+Q: ModuleNotFoundError: No module named 'flask'
+A: 需要先安装依赖，运行 pip3 install -r requirements.txt
+
+Q: Permission denied
+A: 使用 --user 标志：pip3 install --user -r requirements.txt
+
+Q: 端口已被占用
+A: 修改 app.py 中的端口号，或关闭占用5000端口的程序
+

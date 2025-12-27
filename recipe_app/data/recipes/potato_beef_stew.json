@@ -1,0 +1,28 @@
+{
+  "id": "potato_beef_stew",
+  "name": "土豆炖牛腩",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "牛腩", "amount_g": 450 },
+    { "name": "土豆", "amount_g": 350 },
+    { "name": "胡萝卜", "amount_g": 120, "optional": true },
+    { "name": "洋葱", "amount_g": 120, "optional": true },
+    { "name": "姜", "amount_g": 15, "optional": true },
+    { "name": "葱", "amount_g": 20, "optional": true },
+    { "name": "料酒", "amount_g": 20, "optional": true },
+    { "name": "生抽", "amount_g": 18 },
+    { "name": "盐", "amount_g": 3 },
+    { "name": "食用油", "amount_g": 18 }
+  ],
+  "steps": [
+    { "title": "切块焯水", "text": "牛腩切块冷水下锅，加姜片与料酒，水开撇沫后捞出冲洗。", "action": "boil", "time_min": 10, "heat_level": "high" },
+    { "title": "处理配菜", "text": "土豆、胡萝卜切块；洋葱切块；葱切段。", "action": "cut", "time_min": 8, "heat_level": "none" },
+    { "title": "煸炒牛腩", "text": "锅热下油，中火下牛腩翻炒至表面微焦香。", "action": "stir_fry", "time_min": 4, "heat_level": "medium" },
+    { "title": "调味加水", "text": "加生抽翻匀，倒入热水没过牛腩，小火加盖炖45分钟。", "action": "simmer", "time_min": 45, "heat_level": "low" },
+    { "title": "下配菜同炖", "text": "加入土豆、胡萝卜与洋葱，继续小火炖15分钟至软烂。", "action": "simmer", "time_min": 15, "heat_level": "low" },
+    { "title": "收味出锅", "text": "开盖尝味补盐，略收汁后出锅。", "action": "finish", "time_min": 5, "heat_level": "medium" }
+  ],
+  "tags": { "cuisine": "家常", "spicy_level": "none", "difficulty": "medium", "total_time_min": 87 }
+}
+
+

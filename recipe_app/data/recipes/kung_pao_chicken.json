@@ -1,0 +1,78 @@
+{
+  "name": "宫保鸡丁",
+  "default_servings": 2,
+  "ingredients": [
+    {"name": "鸡胸肉", "amount_g": 300, "optional": false, "substitutes": ["鸡腿肉"]},
+    {"name": "花生米", "amount_g": 50, "optional": false, "substitutes": ["腰果"]},
+    {"name": "干辣椒", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "花椒", "amount_g": 5, "optional": false, "substitutes": []},
+    {"name": "大葱", "amount_g": 50, "optional": false, "substitutes": ["小葱"]},
+    {"name": "生姜", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "大蒜", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "生抽", "amount_g": 20, "optional": false, "substitutes": []},
+    {"name": "老抽", "amount_g": 5, "optional": false, "substitutes": []},
+    {"name": "料酒", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "盐", "amount_g": 3, "optional": false, "substitutes": []},
+    {"name": "糖", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "醋", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "淀粉", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "食用油", "amount_g": 30, "optional": false, "substitutes": []}
+  ],
+  "steps": [
+    {
+      "title": "准备食材",
+      "text": "将鸡胸肉切成1.5厘米见方的小丁，大葱切段，生姜和大蒜切末",
+      "action": "cut",
+      "time_min": 10,
+      "heat_level": "none"
+    },
+    {
+      "title": "腌制鸡肉",
+      "text": "将鸡丁放入碗中，加入料酒、生抽、盐和淀粉，抓匀腌制15分钟",
+      "action": "mix",
+      "time_min": 15,
+      "heat_level": "none"
+    },
+    {
+      "title": "炸花生米",
+      "text": "锅中倒入少量油，小火炸花生米至金黄酥脆，捞出备用",
+      "action": "fry",
+      "time_min": 5,
+      "heat_level": "medium"
+    },
+    {
+      "title": "炒制鸡丁",
+      "text": "锅中倒油，中火将鸡丁炒至变色，盛起备用",
+      "action": "stir_fry",
+      "time_min": 5,
+      "heat_level": "high"
+    },
+    {
+      "title": "爆香调料",
+      "text": "锅中留底油，放入干辣椒和花椒小火炒出香味，加入葱姜蒜爆香",
+      "action": "stir_fry",
+      "time_min": 2,
+      "heat_level": "medium"
+    },
+    {
+      "title": "调味炒制",
+      "text": "倒入鸡丁，加入生抽、老抽、糖、醋快速翻炒均匀",
+      "action": "stir_fry",
+      "time_min": 3,
+      "heat_level": "high"
+    },
+    {
+      "title": "完成装盘",
+      "text": "最后加入炸好的花生米，快速翻炒几下即可出锅装盘",
+      "action": "stir_fry",
+      "time_min": 1,
+      "heat_level": "high"
+    }
+  ],
+  "tags": {
+    "cuisine": "川菜",
+    "spicy_level": "中辣",
+    "difficulty": "中等"
+  }
+}
+

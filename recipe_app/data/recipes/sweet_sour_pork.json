@@ -1,0 +1,80 @@
+{
+  "name": "糖醋里脊",
+  "default_servings": 2,
+  "ingredients": [
+    {"name": "猪里脊", "amount_g": 300, "optional": false, "substitutes": ["鸡胸肉"]},
+    {"name": "鸡蛋", "amount_g": 50, "optional": false, "substitutes": []},
+    {"name": "淀粉", "amount_g": 50, "optional": false, "substitutes": []},
+    {"name": "面粉", "amount_g": 30, "optional": false, "substitutes": []},
+    {"name": "番茄酱", "amount_g": 40, "optional": false, "substitutes": []},
+    {"name": "糖", "amount_g": 30, "optional": false, "substitutes": []},
+    {"name": "醋", "amount_g": 20, "optional": false, "substitutes": []},
+    {"name": "生抽", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "盐", "amount_g": 3, "optional": false, "substitutes": []},
+    {"name": "食用油", "amount_g": 200, "optional": false, "substitutes": []}
+  ],
+  "steps": [
+    {
+      "title": "准备食材",
+      "text": "猪里脊切成条状，长约5厘米，宽约1厘米",
+      "action": "cut",
+      "time_min": 8,
+      "heat_level": "none"
+    },
+    {
+      "title": "腌制",
+      "text": "将里脊条放入碗中，加入盐、生抽、料酒，抓匀腌制15分钟",
+      "action": "mix",
+      "time_min": 15,
+      "heat_level": "none"
+    },
+    {
+      "title": "调面糊",
+      "text": "将鸡蛋、淀粉、面粉混合，调成浓稠的面糊",
+      "action": "mix",
+      "time_min": 3,
+      "heat_level": "none"
+    },
+    {
+      "title": "挂糊",
+      "text": "将腌好的里脊条均匀裹上面糊",
+      "action": "mix",
+      "time_min": 5,
+      "heat_level": "none"
+    },
+    {
+      "title": "炸制",
+      "text": "锅中倒油，油温六成热时，下入里脊条，中火炸至金黄，捞出",
+      "action": "fry",
+      "time_min": 8,
+      "heat_level": "medium"
+    },
+    {
+      "title": "复炸",
+      "text": "提高油温，将里脊条复炸30秒至外酥内嫩，捞出沥油",
+      "action": "fry",
+      "time_min": 1,
+      "heat_level": "high"
+    },
+    {
+      "title": "调糖醋汁",
+      "text": "锅中留少量油，倒入番茄酱、糖、醋，小火炒至浓稠",
+      "action": "stir_fry",
+      "time_min": 2,
+      "heat_level": "low"
+    },
+    {
+      "title": "裹汁装盘",
+      "text": "倒入炸好的里脊条，快速翻炒至均匀裹上糖醋汁即可",
+      "action": "stir_fry",
+      "time_min": 1,
+      "heat_level": "medium"
+    }
+  ],
+  "tags": {
+    "cuisine": "家常菜",
+    "spicy_level": "不辣",
+    "difficulty": "中等"
+  }
+}
+

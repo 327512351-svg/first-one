@@ -1,0 +1,57 @@
+{
+  "name": "手撕包菜",
+  "default_servings": 2,
+  "ingredients": [
+    {"name": "包菜", "amount_g": 400, "optional": false, "substitutes": []},
+    {"name": "干辣椒", "amount_g": 5, "optional": true, "substitutes": []},
+    {"name": "大蒜", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "生抽", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "醋", "amount_g": 10, "optional": false, "substitutes": []},
+    {"name": "盐", "amount_g": 3, "optional": false, "substitutes": []},
+    {"name": "糖", "amount_g": 5, "optional": false, "substitutes": []},
+    {"name": "食用油", "amount_g": 25, "optional": false, "substitutes": []}
+  ],
+  "steps": [
+    {
+      "title": "准备食材",
+      "text": "包菜用手撕成小块，洗净沥干，大蒜切片，干辣椒切段",
+      "action": "cut",
+      "time_min": 5,
+      "heat_level": "none"
+    },
+    {
+      "title": "爆香",
+      "text": "锅中倒油，油热后放入干辣椒和蒜片，小火爆香",
+      "action": "stir_fry",
+      "time_min": 1,
+      "heat_level": "low"
+    },
+    {
+      "title": "炒制",
+      "text": "转大火，倒入包菜，快速翻炒至包菜变软",
+      "action": "stir_fry",
+      "time_min": 3,
+      "heat_level": "high"
+    },
+    {
+      "title": "调味",
+      "text": "加入生抽、醋、盐、糖，继续快速翻炒均匀",
+      "action": "stir_fry",
+      "time_min": 2,
+      "heat_level": "high"
+    },
+    {
+      "title": "完成装盘",
+      "text": "炒至包菜断生但仍保持脆嫩即可出锅",
+      "action": "stir_fry",
+      "time_min": 1,
+      "heat_level": "high"
+    }
+  ],
+  "tags": {
+    "cuisine": "家常菜",
+    "spicy_level": "微辣",
+    "difficulty": "简单"
+  }
+}
+

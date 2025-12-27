@@ -1,0 +1,74 @@
+{
+  "name": "红烧肉",
+  "default_servings": 3,
+  "ingredients": [
+    {"name": "五花肉", "amount_g": 500, "optional": false, "substitutes": []},
+    {"name": "冰糖", "amount_g": 30, "optional": false, "substitutes": ["白糖"]},
+    {"name": "生抽", "amount_g": 30, "optional": false, "substitutes": []},
+    {"name": "老抽", "amount_g": 15, "optional": false, "substitutes": []},
+    {"name": "料酒", "amount_g": 30, "optional": false, "substitutes": []},
+    {"name": "生姜", "amount_g": 20, "optional": false, "substitutes": []},
+    {"name": "大葱", "amount_g": 30, "optional": false, "substitutes": []},
+    {"name": "八角", "amount_g": 2, "optional": true, "substitutes": []},
+    {"name": "桂皮", "amount_g": 3, "optional": true, "substitutes": []},
+    {"name": "盐", "amount_g": 3, "optional": false, "substitutes": []},
+    {"name": "食用油", "amount_g": 10, "optional": false, "substitutes": []}
+  ],
+  "steps": [
+    {
+      "title": "准备食材",
+      "text": "五花肉洗净，切成3厘米见方的块，生姜切片，大葱切段",
+      "action": "cut",
+      "time_min": 10,
+      "heat_level": "none"
+    },
+    {
+      "title": "焯水",
+      "text": "将五花肉块放入冷水锅中，大火煮沸后撇去浮沫，捞出沥干",
+      "action": "boil",
+      "time_min": 5,
+      "heat_level": "high"
+    },
+    {
+      "title": "炒糖色",
+      "text": "锅中倒少量油，小火放入冰糖，炒至融化呈焦糖色",
+      "action": "stir_fry",
+      "time_min": 3,
+      "heat_level": "low"
+    },
+    {
+      "title": "上色",
+      "text": "倒入五花肉块，快速翻炒至每块肉都裹上糖色",
+      "action": "stir_fry",
+      "time_min": 3,
+      "heat_level": "medium"
+    },
+    {
+      "title": "调味",
+      "text": "加入料酒、生抽、老抽、姜片、葱段、八角、桂皮，翻炒均匀",
+      "action": "stir_fry",
+      "time_min": 2,
+      "heat_level": "medium"
+    },
+    {
+      "title": "炖煮",
+      "text": "倒入热水没过肉块，大火烧开后转小火，盖上锅盖炖煮60分钟",
+      "action": "braise",
+      "time_min": 60,
+      "heat_level": "low"
+    },
+    {
+      "title": "收汁",
+      "text": "打开锅盖，转大火收汁，期间翻动几次，至汤汁浓稠即可",
+      "action": "stir_fry",
+      "time_min": 5,
+      "heat_level": "high"
+    }
+  ],
+  "tags": {
+    "cuisine": "家常菜",
+    "spicy_level": "不辣",
+    "difficulty": "中等"
+  }
+}
+

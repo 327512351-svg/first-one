@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{% if product %}编辑产品{% else %}添加产品{% endif %} - 办公楼咖啡点单系统{% endblock %}
+
+{% block content %}
+<div class="admin-form-page">
+    <h1>{% if product %}编辑产品{% else %}添加产品{% endif %}</h1>
+    
+    <form method="POST" enctype="multipart/form-data" class="admin-form">
+        <div class="form-group">
+            <label for="name">产品名称 *</label>
+            <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">产品描述</label>
+            <textarea id="description" name="description" rows="4">{{ product.description if product else '' }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="price">价格 *</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" 
+                   value="{{ "%.2f"|format(product.price) if product else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="category">分类</label>
+            <select id="category" name="category">
+                <option value="coffee" {% if product and product.category == 'coffee' %}selected{% endif %}>咖啡</option>
+                <option value="tea" {% if product and product.category == 'tea' %}selected{% endif %}>茶类</option>
+                <option value="snack" {% if product and product.category == 'snack' %}selected{% endif %}>小食</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="image">产品图片</label>
+            {% if product and product.image_url %}
+                <div class="current-image">
+                    <p>当前图片:</p>
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="preview-image">
+                </div>
+            {% endif %}
+            <input type="file" id="image" name="image" accept="image/*">
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="available" {% if not product or product.available %}checked{% endif %}>
+                产品可用
+            </label>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <a href="{{ url_for('admin.products') }}" class="btn btn-secondary">取消</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+

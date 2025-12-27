@@ -1,0 +1,40 @@
+双人横版格斗游戏 - Windows打包快速指南
+========================================
+
+【快速打包步骤】
+
+1. 在Windows电脑上安装Python 3.8+
+   - 下载：https://www.python.org/downloads/
+   - 安装时勾选"Add Python to PATH"
+
+2. 安装依赖
+   打开命令提示符（CMD），运行：
+   pip install pygame pyinstaller
+
+3. 运行打包脚本
+   在游戏根目录运行：
+   python build_fighting_game.py
+
+4. 获取可执行文件
+   - dist/双人横版格斗游戏.exe
+   - 双人横版格斗游戏_Windows.zip（分发包）
+
+【发送给用户】
+
+发送压缩包：双人横版格斗游戏_Windows.zip
+
+用户只需：
+1. 解压文件
+2. 双击运行"双人横版格斗游戏.exe"
+3. 允许Windows安全警告（首次运行）
+
+【注意事项】
+
+- 首次运行Windows会提示安全警告，点击"仍要运行"即可
+- 可能被杀毒软件拦截，需要添加到白名单
+- 文件大小约20-30 MB
+
+【详细说明】
+
+查看 Windows打包说明.md 获取完整文档
+

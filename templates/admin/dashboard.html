@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}管理后台 - 办公楼咖啡点单系统{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h1>管理后台</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>总订单数</h3>
+            <p class="stat-number">{{ stats.total_orders }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>待处理订单</h3>
+            <p class="stat-number">{{ stats.pending_orders }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>产品总数</h3>
+            <p class="stat-number">{{ stats.total_products }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>企业总数</h3>
+            <p class="stat-number">{{ stats.total_companies }}</p>
+        </div>
+    </div>
+    
+    <div class="recent-orders">
+        <h2>最近订单</h2>
+        {% if recent_orders %}
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>订单ID</th>
+                        <th>用户</th>
+                        <th>金额</th>
+                        <th>状态</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.user.username }}</td>
+                            <td>¥{{ "%.2f"|format(order.total_amount) }}</td>
+                            <td><span class="status-badge status-{{ order.status }}">{{ order.status }}</span></td>
+                            <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td><a href="{{ url_for('admin.order_detail', order_id=order.id) }}" class="btn btn-sm">查看</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>暂无订单</p>
+        {% endif %}
+    </div>
+    
+    <div class="admin-actions">
+        <a href="{{ url_for('admin.products') }}" class="btn btn-primary">产品管理</a>
+        <a href="{{ url_for('admin.orders') }}" class="btn btn-primary">订单管理</a>
+        <a href="{{ url_for('admin.companies') }}" class="btn btn-primary">企业管理</a>
+    </div>
+</div>
+{% endblock %}
+

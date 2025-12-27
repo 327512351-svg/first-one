@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}选菜 - 离线菜谱{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>选你想做的菜</h1>
+    <p class="muted">选择菜品与份数后生成图文步骤（图片为内置示意图）。</p>
+
+    <form method="post" action="{{ url_for('recipe_main.generate') }}">
+      <div class="grid">
+        <label class="field">
+          <div class="label">份数</div>
+          <input type="number" name="servings" min="1" max="12" value="2" />
+        </label>
+
+        <label class="field">
+          <div class="label">咸淡</div>
+          <select name="saltiness">
+            <option value="low">清淡</option>
+            <option value="normal" selected>正常</option>
+            <option value="high">偏咸</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <div class="label">辣度</div>
+          <select name="spicy">
+            <option value="none" selected>不辣</option>
+            <option value="low">微辣</option>
+            <option value="medium">中辣</option>
+            <option value="high">重辣</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      {% if recipes|length == 0 %}
+        <div class="muted">
+          暂无内置菜谱模板。接下来会在 <code>recipe_app/data/recipes/</code> 中添加 10 道菜的 JSON 模板。
+        </div>
+      {% else %}
+        <div class="recipe-list">
+          {% for r in recipes %}
+            <label class="recipe-item">
+              <input type="checkbox" name="recipe_ids" value="{{ r.id }}" />
+              <div>
+                <div class="recipe-name">{{ r.name }}</div>
+                <div class="muted small">菜系：{{ r.cuisine }} · 难度：{{ r.difficulty }}</div>
+              </div>
+            </label>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="actions">
+        <button type="submit">生成图文步骤</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

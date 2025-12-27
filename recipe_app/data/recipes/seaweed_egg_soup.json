@@ -1,0 +1,24 @@
+{
+  "id": "seaweed_egg_soup",
+  "name": "紫菜蛋花汤",
+  "default_servings": 2,
+  "ingredients": [
+    { "name": "紫菜", "amount_g": 8 },
+    { "name": "鸡蛋", "amount_g": 100, "note": "约2个" },
+    { "name": "葱", "amount_g": 10, "optional": true },
+    { "name": "香油", "amount_g": 4, "optional": true },
+    { "name": "盐", "amount_g": 3 },
+    { "name": "白胡椒粉", "amount_g": 1, "optional": true }
+  ],
+  "steps": [
+    { "title": "准备材料", "text": "紫菜剪小片；鸡蛋打散；葱切葱花。", "action": "prep", "time_min": 4, "heat_level": "none" },
+    { "title": "烧开水", "text": "锅中加水约700ml，烧开。", "action": "boil", "time_min": 6, "heat_level": "high" },
+    { "title": "下紫菜调味", "text": "水开后下紫菜，加入盐与白胡椒粉。", "action": "mix", "time_min": 1, "heat_level": "medium" },
+    { "title": "淋蛋花", "text": "保持微沸，沿锅边缓慢淋入蛋液，用筷子轻轻搅动形成蛋花。", "action": "pour", "time_min": 1, "heat_level": "medium" },
+    { "title": "关火点香油", "text": "蛋花定型后关火，淋香油。", "action": "finish", "time_min": 1, "heat_level": "none" },
+    { "title": "装碗撒葱", "text": "盛出后撒葱花即可。", "action": "plate", "time_min": 1, "heat_level": "none" }
+  ],
+  "tags": { "cuisine": "家常", "spicy_level": "none", "difficulty": "easy", "total_time_min": 14 }
+}
+
+
